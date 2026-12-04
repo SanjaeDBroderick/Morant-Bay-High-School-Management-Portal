@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Read-only universal search and report page for authorized users. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Search student profiles, grades, and financial statements.">
+  <title>Search and Reports | Morant Bay High School</title>
+  <link rel="stylesheet" href="../css/Morant_Bay_High_School_Highbury_Road_Morant_Bay_St_Thomas.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Morant Bay High School home">
+      <img class="brand-logo" src="../assets/Logo%201.svg" alt="Morant Bay High School logo">
+      <span class="brand-copy"><strong>Morant Bay High School</strong><span>St. Thomas, Jamaica</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-login" href="login.html">Portal Login <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main class="finance-page" id="finance-app" hidden>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <p class="section-eyebrow">Records viewer</p>
+        <h2>Reporting platform</h2>
+        <nav class="admin-nav" aria-label="Administrator sections">
+          <a class="admin-nav-button finance-link" id="registry-link" href="portal.html#admin" hidden>Student registry</a>
+          <a class="admin-nav-button finance-link" id="matrix-link" href="portal.html#admin-grades" hidden>Academic matrix</a>
+          <a class="admin-nav-button finance-link" id="ledger-link" href="finance.html" hidden>Financial ledger</a>
+          <a class="admin-nav-button finance-link active" href="reports.html" aria-current="page">Search and reports</a>
+        </nav>
+        <button class="admin-signout" id="finance-signout" type="button">Sign out</button>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header"><div><p class="section-eyebrow">Records viewer</p><h2>Search and reports</h2></div></header>
+        <section class="finance-filters no-print" aria-label="Report filters">
+          <label class="admin-search"><span>Report</span><select id="report-type"><option value="profile">Student profiles</option><option value="grades">Grades directory</option><option value="finance">Financial statements</option></select></label>
+          <label class="admin-search"><span>Search students</span><input type="search" id="report-search" placeholder="Name or student ID"></label>
+          <label class="admin-search"><span>Cohort</span><select id="report-cohort"><option value="">All cohorts</option></select></label>
+          <label class="admin-search"><span>Grade</span><select id="report-grade"><option value="">All grades</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
+          <label class="admin-search"><span>Enrolment</span><select id="report-enrolment"><option value="">All students</option><option>Active</option><option>Inactive</option></select></label>
+          <label class="admin-search"><span>Account status</span><select id="report-status"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Outstanding</option><option>Not Billed</option></select></label>
+          <button class="admin-primary-button" id="print-records" type="button">Print report</button>
+        </section>
+        <section aria-live="polite">
+          <h3 class="print-only" id="print-title"></h3>
+          <p class="admin-save-message" id="report-count"></p>
+          <div class="admin-table-wrap">
+            <table class="admin-table"><thead><tr id="report-head"></tr></thead><tbody id="report-body"></tbody></table>
+            <p class="admin-empty" id="report-empty" hidden>No records match these filters.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-school"><a class="footer-brand" href="index.html">Morant Bay High School</a><p class="footer-motto">Carpe Diem – Seize the Opportunity.</p><p class="footer-tagline">Learning. Character. Possibility.</p></div>
+    <nav class="footer-explore" aria-label="Explore"><h2>Explore</h2><div class="footer-links"><a href="index.html">Home</a><span>/</span><a href="about.html">About Us</a><span>/</span><a href="contact.html">Contact Us</a></div></nav>
+    <div class="footer-connected"><h2>Your school, connected</h2><p>Administrator · Teacher · General User</p><a href="login.html">Sign in to the school portal <span aria-hidden="true">→</span></a></div>
+    <p class="footer-disclaimer">Website concept • Student and financial records are illustrative demo data.</p>
+    <p class="footer-copyright">© Morant Bay High School <span aria-hidden="true">·</span> St. Thomas, Jamaica</p>
+  </footer>
+  <script src="../js/storage.js"></script>
+  <script src="../js/finance-data.js"></script>
+  <script src="../js/reports.js"></script>
+</body>
+</html>

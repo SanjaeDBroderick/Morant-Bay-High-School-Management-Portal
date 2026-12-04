@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Financial tuition ledger restricted to administrators. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Manage student tuition accounts and payments.">
+  <title>Financial Ledger | Morant Bay High School</title>
+  <link rel="stylesheet" href="../css/Morant_Bay_High_School_Highbury_Road_Morant_Bay_St_Thomas.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Morant Bay High School home">
+      <img class="brand-logo" src="../assets/Logo%201.svg" alt="Morant Bay High School logo">
+      <span class="brand-copy"><strong>Morant Bay High School</strong><span>St. Thomas, Jamaica</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-login" href="login.html">Portal Login <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main class="finance-page" id="finance-app" hidden>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <p class="section-eyebrow">Administrator</p>
+        <h2>School finance</h2>
+        <nav class="admin-nav" aria-label="Administrator sections">
+          <a class="admin-nav-button finance-link" href="portal.html#admin">Student registry</a>
+          <a class="admin-nav-button finance-link" href="portal.html#admin-grades">Academic matrix</a>
+          <a class="admin-nav-button finance-link active" href="finance.html" aria-current="page">Financial ledger</a>
+          <a class="admin-nav-button finance-link" href="reports.html">Search and reports</a>
+        </nav>
+        <button class="admin-signout" id="finance-signout" type="button">Sign out</button>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div><p class="section-eyebrow">Administrator</p><h2>Financial ledger</h2></div>
+        </header>
+        <h3 class="print-only">Morant Bay High School - Financial Ledger</h3>
+        <div class="admin-stats" aria-label="Financial totals">
+          <article><span>Total billed</span><strong id="total-billed"></strong></article>
+          <article><span>Confirmed payments</span><strong id="total-collected"></strong></article>
+          <article><span>Still owed</span><strong id="total-owed"></strong></article>
+        </div>
+        <p class="finance-warning" id="unlinked-warning" role="status" hidden></p>
+        <p class="admin-save-message" id="finance-message" role="status"></p>
+
+        <section class="finance-forms no-print" aria-label="Tuition and payment entry">
+          <form class="finance-form" id="tuition-form">
+            <h3>Set tuition</h3>
+            <label class="admin-search"><span>Student</span><select id="tuition-student" required></select></label>
+            <label class="admin-search"><span>Tuition (J$)</span><input type="number" id="tuition-amount" min="0.01" step="0.01" required></label>
+            <button class="admin-primary-button" type="submit">Save tuition</button>
+          </form>
+          <form class="finance-form" id="payment-form">
+            <h3>Record payment</h3>
+            <label class="admin-search"><span>Student</span><select id="payment-student" required></select></label>
+            <label class="admin-search"><span>Amount (J$)</span><input type="number" id="payment-amount" min="0.01" step="0.01" required></label>
+            <label class="admin-search"><span>Date</span><input type="date" id="payment-date" required></label>
+            <label class="admin-search"><span>Method</span><select id="payment-method"><option>Cash</option><option>Bank</option><option>Online</option></select></label>
+            <label class="admin-search"><span>State</span><select id="payment-state"><option>Pending</option><option>Confirmed</option></select></label>
+            <button class="admin-primary-button" type="submit">Record payment</button>
+          </form>
+        </section>
+
+        <section aria-labelledby="balances-title">
+          <h3 id="balances-title">Account balances</h3>
+          <div class="finance-filters no-print">
+            <label class="admin-search"><span>Search students</span><input type="search" id="ledger-search" placeholder="Name or student ID"></label>
+            <label class="admin-search"><span>Account status</span><select id="ledger-status"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Outstanding</option><option>Not Billed</option></select></label>
+            <button class="admin-secondary-button" id="print-ledger" type="button">Print ledger</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Student ID</th><th>Name</th><th>Tuition</th><th>Paid</th><th>Pending</th><th>Balance</th><th>Status</th></tr></thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+            <p class="admin-empty" id="ledger-empty" hidden>No matching accounts.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="transactions-title">
+          <h3 id="transactions-title">Transactions</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Date</th><th>Student</th><th>Amount</th><th>Method</th><th>State</th><th class="no-print">Actions</th></tr></thead>
+              <tbody id="payment-body"></tbody>
+            </table>
+            <p class="admin-empty" id="payment-empty" hidden>No transactions recorded.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-school">
+      <a class="footer-brand" href="index.html">Morant Bay High School</a>
+      <p class="footer-motto">Carpe Diem – Seize the Opportunity.</p>
+      <p class="footer-tagline">Learning. Character. Possibility.</p>
+    </div>
+    <nav class="footer-explore" aria-label="Explore">
+      <h2>Explore</h2><div class="footer-links"><a href="index.html">Home</a><span>/</span><a href="about.html">About Us</a><span>/</span><a href="contact.html">Contact Us</a></div>
+    </nav>
+    <div class="footer-connected"><h2>Your school, connected</h2><p>Administrator · Teacher · General User</p><a href="login.html">Sign in to the school portal <span aria-hidden="true">→</span></a></div>
+    <p class="footer-disclaimer">Website concept • Financial records are illustrative demo data.</p>
+    <p class="footer-copyright">© Morant Bay High School <span aria-hidden="true">·</span> St. Thomas, Jamaica</p>
+  </footer>
+  <script src="../js/storage.js"></script>
+  <script src="../js/finance-data.js"></script>
+  <script src="../js/finance.js"></script>
+</body>
+</html>

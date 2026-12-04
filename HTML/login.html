@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming Group Project
+  Group Member 1: [Sanjae Broderick] | ID: [2500984] | Lab: [Friday/8:00am]
+  Group Member 2: [Jada Hall] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 3: [Joshua Maitland] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 4: [Nathaniel Stewart] | ID: [2406847] | Lab: [Friday/8:00am]
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Access information for the Morant Bay High School portal.">
+  <title>Portal Access | Morant Bay High School</title>
+  <link rel="stylesheet" href="../css/Morant_Bay_High_School_Highbury_Road_Morant_Bay_St_Thomas.css">
+</head>
+<body>
+  <!-- Shared site header and main navigation. -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Morant Bay High School home">
+      <img class="brand-logo" src="../assets/Logo%201.svg" alt="Morant Bay High School logo">
+      <span class="brand-copy">
+        <strong>Morant Bay High School</strong>
+        <span>St. Thomas, Jamaica</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-login active" href="login.html" aria-current="page">Portal Login <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="login-main" aria-label="School portal sign in">
+      <div class="login-layout">
+        <!-- Left promotional panel. -->
+        <article class="login-promo">
+          <img src="../assets/OIP.webp" alt="Morant Bay High School campus">
+          <div class="login-promo-copy">
+            <p class="login-school-label">Morant Bay High School</p>
+            <h1>One community.<br>Connected.</h1>
+            <p>Your school day, a little simpler. Sign in to access the information and tools for your role.</p>
+            <p class="login-motto">Carpe Diem – Seize the Opportunity.</p>
+          </div>
+        </article>
+
+        <div class="login-content">
+          <!-- Login form and role selection. -->
+          <section class="login-panel" aria-labelledby="login-title">
+            <p class="section-eyebrow">School portal</p>
+            <h2 id="login-title">Welcome back.</h2>
+            <p class="login-intro">Choose your role and enter your school account details.</p>
+
+            <form class="login-fields" id="login-form" aria-describedby="login-error" novalidate>
+              <fieldset>
+                <legend>Sign in as</legend>
+                <div class="login-role-options">
+                  <label><input type="radio" name="role" value="administrator" checked><span>Administrator</span></label>
+                  <label><input type="radio" name="role" value="teacher"><span>Teacher</span></label>
+                  <label><input type="radio" name="role" value="general-user"><span>General User</span></label>
+                </div>
+
+              <label class="login-input-label" for="username">Username</label>
+              <input class="login-input" id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" aria-describedby="login-error" required>
+
+              <label class="login-input-label" for="password">Password</label>
+              <input class="login-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="login-error" required>
+
+              <button class="login-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+              </fieldset>
+            </form>
+
+            <a class="login-forgot" href="contact.html">Forgot your password?</a>
+            <p class="login-note login-error" id="login-error" role="alert" aria-live="polite" hidden></p>
+            <p class="login-security-note">Use only your own account. Always sign out on shared devices.</p>
+          </section>
+
+          <aside class="login-support">
+            <h2>Need access or help signing in?</h2>
+            <p>Contact the school office for account assistance.</p>
+            <a href="contact.html">← &nbsp; Contact the school</a>
+            <a href="portal.html">← &nbsp; View the public portal preview</a>
+            <a href="index.html">← &nbsp; Back to the school website</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-school">
+      <a class="footer-brand" href="index.html">Morant Bay High School</a>
+      <p class="footer-motto">Carpe Diem – Seize the Opportunity.</p>
+      <p class="footer-tagline">Learning. Character. Possibility.</p>
+    </div>
+    <nav class="footer-explore" aria-label="Explore">
+      <h2>Explore</h2>
+      <div class="footer-links">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="about.html">About Us</a><span aria-hidden="true">/</span>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </nav>
+    <div class="footer-connected">
+      <h2>Your school, connected</h2>
+      <p>Administrator · Teacher · General User</p>
+      <a href="login.html" aria-current="page">Sign in to the school portal <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="footer-disclaimer">Website concept • Imagery, news, events and staff are illustrative. Confirm school information before publication.</p>
+    <p class="footer-copyright">© Morant Bay High School <span aria-hidden="true">·</span> St. Thomas, Jamaica</p>
+  </footer>
+  <script src="../js/storage.js"></script>
+  <script src="../js/author.js"></script>
+</body>
+</html>

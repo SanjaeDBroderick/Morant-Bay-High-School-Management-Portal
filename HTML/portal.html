@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming Group Project
+  Group Member 1: [Sanjae Broderick] | ID: [2500984] | Lab: [Friday/8:00am]
+  Group Member 2: [Jada Hall] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 3: [Joshua Maitland] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 4: [Nathaniel Stewart] | ID: [2406847] | Lab: [Friday/8:00am]
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Morant Bay High School portal overview and public school resources.">
+  <title>School Portal | Morant Bay High School</title>
+  <link rel="stylesheet" href="../css/Morant_Bay_High_School_Highbury_Road_Morant_Bay_St_Thomas.css">
+</head>
+<body>
+  <!-- Shared site header and main navigation. -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Morant Bay High School home">
+      <img class="brand-logo" src="../assets/Logo%201.svg" alt="Morant Bay High School logo">
+      <span class="brand-copy">
+        <strong>Morant Bay High School</strong>
+        <span>St. Thomas, Jamaica</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact Us</a>
+      <a class="nav-login" href="login.html">Portal Login <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main class="portal-page">
+    <!-- Public portal welcome and navigation area. -->
+    <section class="portal-welcome" aria-labelledby="portal-title">
+      <div class="portal-page-inner">
+        <p class="portal-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Portal</p>
+        <div class="portal-welcome-row">
+          <div>
+            <p class="section-eyebrow">Morant Bay High School portal</p>
+            <h1 id="portal-title">Your school, connected.</h1>
+            <p>Find school information, learning pathways, and support in one place.</p>
+          </div>
+          <span class="portal-preview-badge">Public preview</span>
+        </div>
+        <div class="portal-welcome-actions">
+          <a class="button button-primary" href="index.html">Explore our school <span aria-hidden="true">→</span></a>
+          <a class="button portal-button-light" href="contact.html">Contact the school <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public school updates shown before authentication. -->
+    <section class="portal-page-inner portal-content" aria-labelledby="updates-title">
+      <div class="portal-notice" role="status">
+        <strong>Portal services are not connected yet.</strong>
+        <span>This preview contains public information only. No student, family, or staff account data is displayed.</span>
+        <a href="login.html">Portal sign in <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="portal-section-heading">
+        <div>
+          <p class="section-eyebrow">Stay connected</p>
+          <h2 id="updates-title">School updates</h2>
+        </div>
+        <span class="portal-status">Public information</span>
+      </div>
+
+      <div class="portal-update-grid">
+        <article class="portal-update-card">
+          <span class="portal-card-label">Announcements</span>
+          <h3>No new announcements</h3>
+          <p>School notices will appear here when an official update feed is available.</p>
+        </article>
+        <article class="portal-update-card">
+          <span class="portal-card-label">School calendar</span>
+          <h3>Important dates</h3>
+          <p>Calendar information will be added after it has been confirmed by the school.</p>
+        </article>
+        <article class="portal-update-card">
+          <span class="portal-card-label">Learning resources</span>
+          <h3>Keep learning</h3>
+          <p>For current class materials, students should follow guidance from their teachers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Administrator dashboard: student registry and academic records. -->
+    <section class="admin-dashboard" id="admin-dashboard" hidden aria-label="Administrator dashboard">
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <p class="section-eyebrow">Administrator</p>
+          <h2>School management</h2>
+          <nav class="admin-nav" aria-label="Administrator sections">
+            <button class="admin-nav-button active" type="button" data-admin-view="students" aria-current="page">Student registry</button>
+            <button class="admin-nav-button" type="button" data-admin-view="grades">Academic matrix</button>
+            <a class="admin-nav-button finance-link" href="finance.html">Financial ledger</a>
+            <a class="admin-nav-button finance-link" href="reports.html">Search and reports</a>
+          </nav>
+          <button class="admin-signout" id="admin-signout" type="button">Sign out</button>
+        </aside>
+
+        <div class="admin-main">
+          <header class="admin-header">
+            <div>
+              <p class="section-eyebrow">Administrator dashboard</p>
+              <h2 id="admin-view-title">Student registry</h2>
+            </div>
+            <div class="admin-account">
+              <span class="admin-avatar" aria-hidden="true">A</span>
+              <span><strong>School Administrator</strong><small>Administrator</small></span>
+            </div>
+          </header>
+
+          <section class="admin-view" id="students-view">
+            <div class="admin-stats" aria-label="Student summary">
+              <article><span>Total students</span><strong id="stat-total">0</strong></article>
+              <article><span>Active</span><strong id="stat-active">0</strong></article>
+              <article><span>Inactive</span><strong id="stat-inactive">0</strong></article>
+            </div>
+
+            <div class="admin-toolbar">
+              <label class="admin-search">
+                <span>Search students</span>
+                <input id="student-search" type="search" placeholder="Name or student ID">
+              </label>
+              <label class="admin-search">
+                <span>Filter by cohort</span>
+                <select id="student-cohort-filter">
+                  <option value="">All cohorts</option>
+                  <option value="2025/2026">2025/2026</option>
+                  <option value="2026/2027">2026/2027</option>
+                  <option value="2027/2028">2027/2028</option>
+                </select>
+              </label>
+              <button class="admin-primary-button" id="add-student-button" type="button">+ Add student</button>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Student</th><th>Student ID</th><th>Grade</th><th>Cohort</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="student-table-body"></tbody>
+              </table>
+              <p class="admin-empty" id="student-empty" hidden>No students match your search.</p>
+            </div>
+          </section>
+
+          <section class="admin-view" id="grades-view" hidden>
+            <div class="admin-toolbar">
+              <label class="admin-search">
+                <span>Select student</span>
+                <select id="grade-student-select"></select>
+              </label>
+              <button class="admin-primary-button" id="save-grades-button" type="button">Save grades</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table grades-table">
+                <thead><tr><th>Subject</th><th>Grade (%)</th><th>Letter grade</th></tr></thead>
+                <tbody id="grades-table-body"></tbody>
+              </table>
+            </div>
+            <p class="admin-save-message" id="grade-save-message" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher dashboard: subject grades and printable report cards. -->
+    <section class="teacher-dashboard" id="teacher-dashboard" hidden aria-label="Teacher dashboard">
+      <div class="admin-shell teacher-shell">
+        <aside class="admin-sidebar">
+          <p class="section-eyebrow">Teacher</p>
+          <h2>Academic workspace</h2>
+          <nav class="admin-nav" aria-label="Teacher sections">
+            <button class="admin-nav-button active" type="button" data-teacher-view="grades" aria-current="page">Grade entry</button>
+            <button class="admin-nav-button" type="button" data-teacher-view="reports">Report cards</button>
+          </nav>
+          <button class="admin-signout" id="teacher-signout" type="button">Sign out</button>
+        </aside>
+
+        <div class="admin-main">
+          <header class="admin-header">
+            <div>
+              <p class="section-eyebrow">Teacher dashboard</p>
+              <h2 id="teacher-view-title">Grade entry</h2>
+            </div>
+            <div class="admin-account">
+              <span class="admin-avatar" aria-hidden="true">T</span>
+              <span><strong>School Teacher</strong><small>Teacher</small></span>
+            </div>
+          </header>
+
+          <section id="teacher-grades-view" class="admin-view">
+            <div class="teacher-stats" aria-label="Teaching summary">
+              <article><span>Available subjects</span><strong>5</strong></article>
+              <article><span>Current grade</span><strong id="teacher-grade-count">Grade 10</strong></article>
+              <article><span>Students listed</span><strong id="teacher-student-count">0</strong></article>
+            </div>
+
+            <div class="admin-toolbar teacher-toolbar">
+              <label class="admin-search">
+                <span>Step 1 - Subject</span>
+                <select id="teacher-subject">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="English">English</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Geography">Geography</option>
+                  <option value="History">History</option>
+                </select>
+              </label>
+              <label class="admin-search">
+                <span>Step 2 - Grade</span>
+                <select id="teacher-grade">
+                  <option value="">All grades</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10" selected>Grade 10</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+              </label>
+              <button class="admin-primary-button" id="save-batch-grades" type="button">Save subject grades</button>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Student</th><th>Student ID</th><th>Grade</th><th id="teacher-score-heading">Mathematics score</th><th>Letter grade</th></tr></thead>
+                <tbody id="teacher-grade-body"></tbody>
+              </table>
+              <p class="admin-empty" id="teacher-empty" hidden>No active students match this grade.</p>
+            </div>
+            <p class="admin-save-message" id="teacher-save-message" role="status"></p>
+          </section>
+
+          <section id="teacher-reports-view" class="admin-view" hidden>
+            <div class="admin-toolbar">
+              <label class="admin-search">
+                <span>Select student</span>
+                <select id="report-student-select"></select>
+              </label>
+              <button class="admin-primary-button" id="print-report" type="button">Print report card</button>
+            </div>
+            <article class="report-card" id="report-card"></article>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public quick links for the portal preview. -->
+    <section class="portal-links-section" aria-labelledby="quick-links-title">
+      <div class="portal-page-inner">
+        <p class="section-eyebrow">Quick links</p>
+        <h2 id="quick-links-title">Find what you need.</h2>
+        <div class="portal-quick-links">
+          <a href="about.html">
+            <span class="portal-card-label">About the school</span>
+            <strong>Explore learning pathways</strong>
+            <span>Learn about the school, its values, and opportunities.</span>
+            <span class="portal-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="contact.html">
+            <span class="portal-card-label">Get support</span>
+            <strong>Contact the school</strong>
+            <span>Find contact information and portal assistance.</span>
+            <span class="portal-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="login.html">
+            <span class="portal-card-label">Account access</span>
+            <strong>Portal sign in</strong>
+            <span>Visit the sign-in page for portal access information.</span>
+            <span class="portal-link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-school">
+      <a class="footer-brand" href="index.html">Morant Bay High School</a>
+      <p class="footer-motto">Carpe Diem – Seize the Opportunity.</p>
+      <p class="footer-tagline">Learning. Character. Possibility.</p>
+    </div>
+    <nav class="footer-explore" aria-label="Explore">
+      <h2>Explore</h2>
+      <div class="footer-links">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="about.html">About Us</a><span aria-hidden="true">/</span>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </nav>
+    <div class="footer-connected">
+      <h2>Your school, connected</h2>
+      <p>Administrator · Teacher · General User</p>
+      <a href="login.html">Sign in to the school portal <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="footer-disclaimer">Website concept • Imagery, news, events and staff are illustrative. Confirm school information before publication.</p>
+    <p class="footer-copyright">© Morant Bay High School <span aria-hidden="true">·</span> St. Thomas, Jamaica</p>
+  </footer>
+  <dialog class="student-dialog" id="student-dialog">
+    <form id="student-form">
+      <header>
+        <div><p class="section-eyebrow">Student record</p><h2 id="student-dialog-title">Add student</h2></div>
+        <button class="dialog-close" id="student-dialog-close" type="button" aria-label="Close">×</button>
+      </header>
+      <div class="student-form-grid">
+        <label>Full name<input id="student-name" name="name" required maxlength="80"></label>
+        <label>Student ID<input id="student-id" name="studentId" required pattern="[A-Za-z0-9-]+" maxlength="20"></label>
+        <label>Date of birth<input id="student-dob" name="dob" type="date" required></label>
+        <label>Grade<select id="student-grade" name="grade" required><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
+        <label>Cohort<select id="student-cohort" name="cohort" required><option value="2025/2026">2025/2026</option><option value="2026/2027">2026/2027</option><option value="2027/2028">2027/2028</option></select></label>
+        <label>Status<select id="student-status" name="status" required><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+        <label class="student-form-wide">Email address<input id="student-email" name="email" type="email" required></label>
+      </div>
+      <div class="student-form-actions">
+        <button class="admin-secondary-button" id="student-cancel" type="button">Cancel</button>
+        <button class="admin-primary-button" type="submit">Save student</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../js/storage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/teacher.js"></script>
+</body>
+</html>

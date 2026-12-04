@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+  CIT2011 Web Programming Group Project
+  Group Member 1: [Sanjae Broderick] | ID: [2500984] | Lab: [Friday/8:00am]
+  Group Member 2: [Jada Hall] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 3: [Joshua Maitland] | ID: [Student ID] | Lab: [Friday/8:00am]
+  Group Member 4: [Nathaniel Stewart] | ID: [2406847] | Lab: [Friday/8:00am]
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Contact Morant Bay High School in St. Thomas, Jamaica.">
+  <title>Contact Us | Morant Bay High School</title>
+  <link rel="stylesheet" href="../css/Morant_Bay_High_School_Highbury_Road_Morant_Bay_St_Thomas.css">
+</head>
+<body>
+  <!-- Shared site header and main navigation. -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Morant Bay High School home">
+      <img class="brand-logo" src="../assets/Logo%201.svg" alt="Morant Bay High School logo">
+      <span class="brand-copy">
+        <strong>Morant Bay High School</strong>
+        <span>St. Thomas, Jamaica</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link active" href="contact.html" aria-current="page">Contact Us</a>
+      <a class="nav-login" href="login.html">Portal Login <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Contact page introduction. -->
+    <section class="page-intro contact-hero" aria-labelledby="page-title">
+      <div class="page-intro-inner">
+        <h1 id="page-title">Let’s start a conversation.</h1>
+        <p>Questions about school life or portal access? We’re here to help you find the right next step.</p>
+      </div>
+    </section>
+
+    <!-- Contact details and validated message form. -->
+    <section class="contact-main-section" aria-labelledby="contact-title">
+      <div class="contact-main-inner">
+        <div class="contact-details">
+          <p class="section-eyebrow">Get in touch</p>
+          <h2 id="contact-title">We look forward to hearing from you.</h2>
+
+          <div class="contact-detail">
+            <h3>Visit the school</h3>
+            <p>Morant Bay, St. Thomas<br>Jamaica</p>
+            <small>Street address to be confirmed.</small>
+          </div>
+          <div class="contact-detail">
+            <h3>Call the office</h3>
+            <p>Official telephone number to be added.</p>
+          </div>
+          <div class="contact-detail">
+            <h3>Send an email</h3>
+            <p>Official school email to be added.</p>
+          </div>
+
+          <aside class="contact-hours">
+            <h3>Office hours</h3>
+            <p><span>Monday–Friday</span><span>8:00 am–4:00 pm</span></p>
+            <p><span>Saturday–Sunday</span><span>Closed</span></p>
+            <small>Proposed hours · confirm before publishing.</small>
+          </aside>
+        </div>
+
+        <div class="contact-form-panel">
+          <h2>Send us a message</h2>
+          <p class="contact-form-note" id="form-note">All fields are required. Please avoid sharing sensitive student information. This preview is not connected to a school inbox, so messages cannot be sent here yet.</p>
+          <form class="contact-form">
+            <label>
+              Full name
+              <input type="text" name="name" autocomplete="name" placeholder="Your full name" required>
+            </label>
+            <label>
+              Email address
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <label class="contact-form-wide">
+              Subject
+              <input type="text" name="subject" placeholder="What can we help you with?" required>
+            </label>
+            <label class="contact-form-wide">
+              Message
+              <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </label>
+            <button class="button button-primary contact-send-button" type="submit" disabled aria-describedby="form-note">Send message <span aria-hidden="true">→</span></button>
+            <p class="contact-urgent-note">For urgent school matters, please contact the office directly.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- School location and visit information. -->
+    <section class="contact-location-section" aria-labelledby="location-title">
+      <div class="contact-location-inner">
+        <p class="section-eyebrow">Find your way</p>
+        <h2 id="location-title">Visit our community in St. Thomas.</h2>
+        <div class="contact-location-panel">
+          <span class="contact-location-label">Location details</span>
+          <h3>Morant Bay, St. Thomas</h3>
+          <p>Jamaica</p>
+          <small>A verified street address or map can be added here when confirmed by the school.</small>
+        </div>
+        <p class="contact-visit-note">Please arrange an appointment with the school office before your visit.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-school">
+      <a class="footer-brand" href="index.html">Morant Bay High School</a>
+      <p class="footer-motto">Carpe Diem – Seize the Opportunity.</p>
+      <p class="footer-tagline">Learning. Character. Possibility.</p>
+    </div>
+    <nav class="footer-explore" aria-label="Explore">
+      <h2>Explore</h2>
+      <div class="footer-links">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="about.html">About Us</a><span aria-hidden="true">/</span>
+        <a href="contact.html" aria-current="page">Contact Us</a>
+      </div>
+    </nav>
+    <div class="footer-connected">
+      <h2>Your school, connected</h2>
+      <p>Administrator · Teacher · General User</p>
+      <a href="login.html">Sign in to the school portal <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="footer-disclaimer">Website concept • Imagery, news, events and staff are illustrative. Confirm school information before publication.</p>
+    <p class="footer-copyright">© Morant Bay High School <span aria-hidden="true">·</span> St. Thomas, Jamaica</p>
+  </footer>
+</body>
+</html>
